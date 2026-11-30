@@ -11,6 +11,7 @@ void selectionSort(vector<int>& arr, int n)
                 minIndex = j;
             
         }
+        
         swap(arr[minIndex], arr[i]);
     }
 }

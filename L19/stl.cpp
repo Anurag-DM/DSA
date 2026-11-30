@@ -10,7 +10,7 @@ int main() {
 
   vector<int> last(a);
   
-   cout<<"print last"<<endl;
+  cout<<"print last"<<endl;
   for(int i:last) {
     cout<<i<<" ";
   }cout<<endl;
