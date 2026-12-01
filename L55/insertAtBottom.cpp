@@ -1,3 +1,5 @@
+// https://www.naukri.com/code360/problems/insert-an-element-at-its-bottom-in-a-given-stack_1171166
+
 void solve(stack<int>& s, int x) {
     //base case
     if(s.empty()) {

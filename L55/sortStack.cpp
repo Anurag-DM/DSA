@@ -1,6 +1,8 @@
+//https://www.naukri.com/code360/problems/sort-a-stack_985275
+ 
 void sortedInsert(stack<int> &stack, int num) {
     //base case
-    if(stack.empty() || (!stack.empty() && stack.top() < num) ) {
+    if(stack.empty() || stack.top() < num ) {
         stack.push(num);
         return;
     }

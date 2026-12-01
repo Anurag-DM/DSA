@@ -1,3 +1,5 @@
+// https://www.naukri.com/code360/problems/mergesort-linked-list_630514
+
 /********************************************************************
 
     Following is the representation of the Singly Linked List Node:
@@ -51,17 +53,11 @@ node* merge(node* left, node* right) {
         }
     }
     
-    while(left != NULL) {
+    if(left != NULL) 
         temp -> next = left;
-        temp = left;
-        left = left -> next;
-    }
     
-    while(right != NULL) {
+    if(right != NULL) 
         temp -> next = right;
-        temp = right;
-        right = right -> next;
-    }
     
     ans = ans -> next;
     return ans;

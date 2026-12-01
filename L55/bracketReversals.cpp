@@ -1,3 +1,4 @@
+// https://www.naukri.com/code360/problems/minimum-cost-to-make-string-valid_1115770
 #include <bits/stdc++.h> 
 int findMinimumCost(string str) {
   if(str.length() % 2 == 1)

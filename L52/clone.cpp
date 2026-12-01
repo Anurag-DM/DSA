@@ -1,3 +1,4 @@
+// https://www.geeksforgeeks.org/problems/clone-a-linked-list-with-next-and-random-pointer/1
 class Solution
 {
    private:
@@ -87,14 +88,14 @@ class Solution
         Node* copy = cloneHead;
         
          while (original && copy)
-            {
-                original->next =
-                 original->next? original->next->next : original->next;
-         
-                copy->next = copy->next?copy->next->next:copy->next;
-                original = original->next;
-                copy = copy->next;
-            }
+        {
+            original->next = original->next? original->next->next : original->next;
+        
+            copy->next = copy->next?copy->next->next:copy->next;
+            
+            original = original->next;
+            copy = copy->next;
+        }
 
         // step 5 answer return
         return cloneHead;

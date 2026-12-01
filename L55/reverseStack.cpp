@@ -1,3 +1,4 @@
+// https://www.naukri.com/code360/problems/reverse-stack-using-recursion_631875
 
 void insertAtBottom(stack<int> &s, int element) {
     //basecase

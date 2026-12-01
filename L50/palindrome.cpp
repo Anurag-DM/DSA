@@ -35,7 +35,6 @@ class Solution{
         
         //step 1 -> find Middle
         Node* middle = getMid(head);
-        //cout << "Middle " << middle->data << endl;
         
         //step2 -> reverse List after Middle
         Node* temp = middle -> next;

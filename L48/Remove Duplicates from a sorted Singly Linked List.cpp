@@ -1,3 +1,6 @@
+// Remove Duplicates from Sorted Linked List
+// You are given a singly linked list that is sorted in non-decreasing order. Your task is to remove all duplicate elements from the linked list such that each element appears only once.
+
 /************************************************************
 
     Following is the linked list node structure.
@@ -27,7 +30,7 @@ Node * uniqueSortedList(Node * head) {
     
     while(curr != NULL) {
         
-        if( (curr -> next != NULL) && curr -> data == curr -> next -> data) {
+        if( curr -> next != NULL && curr -> data == curr -> next -> data) {
             Node* next_next = curr ->next -> next;
             Node* nodeToDelete = curr -> next;
             delete(nodeToDelete);

@@ -1,3 +1,5 @@
+// https://leetcode.com/problems/largest-rectangle-in-histogram/description/
+
 class Solution {
 private:
     vector<int> nextSmallerElement(vector<int> arr, int n) {
@@ -54,10 +56,12 @@ public:
             if(next[i] == -1) {
                 next[i] = n;
             }
-             int b = next[i] - prev[i] - 1;
+
+            int b = next[i] - prev[i] - 1;
             int newArea = l*b;
             area = max(area, newArea);
         }
+        
         return area;
     }
 };

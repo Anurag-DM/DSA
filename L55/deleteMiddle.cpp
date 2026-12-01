@@ -1,4 +1,6 @@
 
+// https://www.naukri.com/code360/problems/delete-middle-element-from-stack_985246
+
 void solve(stack<int>&inputStack, int count, int size) {
     //base case
     if(count == size/2) {

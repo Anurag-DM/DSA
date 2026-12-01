@@ -1,3 +1,4 @@
+// https://www.naukri.com/code360/problems/merge-two-sorted-linked-lists_800332
 #include <bits/stdc++.h>
 
 /************************************************************
@@ -28,6 +29,7 @@ Node<int>* sortTwoLists(Node<int>* first, Node<int>* second)
 {
     if(first==NULL)
         return second;
+        
     if(second==NULL)
         return first;
 

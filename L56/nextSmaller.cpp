@@ -1,3 +1,5 @@
+// https://www.naukri.com/code360/problems/next-smaller-element_1112581
+
 #include<stack>
 vector<int> nextSmallerElement(vector<int> &arr, int n)
 {
