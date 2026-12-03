@@ -1,3 +1,5 @@
+// https://www.naukri.com/code360/problems/n-stacks-in-an-array_1164271
+
 class NStack
 {
     int *arr;
@@ -36,7 +38,7 @@ public:
     }
 
     // Pushes 'X' into the Mth stack. Returns true if it gets pushed into the stack, and false otherwise.
-    bool push(int x, int m)
+    bool push(int x, int m)           
     {
         //check for overflow
         if(freespot == -1) {
@@ -69,7 +71,7 @@ public:
             return -1;
         }
         
-        int index= top[m-1];
+        int index = top[m-1];
         
         top[m-1] = next[index];
         

@@ -1,3 +1,5 @@
+// https://www.naukri.com/code360/problems/design-a-stack-that-supports-getmin-in-o-1-time-and-o-1-extra-space_842465
+
 #include<stack>
 #include<limits.h>
 class SpecialStack {
@@ -33,6 +35,7 @@ class SpecialStack {
         
         int curr = s.top();
         s.pop();
+        
         if(curr > mini) {
             return curr;
         }

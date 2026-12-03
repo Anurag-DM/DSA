@@ -1,117 +1,76 @@
-#include <bits/stdc++.h>
-using namespace std;
-#define MAX 1000
+// https://www.geeksforgeeks.org/problems/max-rectangle/1
 
-
- // } Driver Code Ends
-/*You are required to complete this method*/
-
-class Solution{
+class Solution {
   private:
-  
-  vector<int> nextSmallerElement(int *arr, int n) {
+    vector<int> prevSmall(vector<int> heights,int n){
         stack<int> s;
         s.push(-1);
-        vector<int> ans(n);
+        vector<int> v(n);
 
-        for(int i=n-1; i>=0 ; i--) {
-            int curr = arr[i];
-            while(s.top() != -1 && arr[s.top()] >= curr)
-            {
+        for(int i=0;i<n;i++){
+            while(s.top()!=-1 && heights[i]<=heights[s.top()])
                 s.pop();
-            }
-            //ans is stack ka top
-            ans[i] = s.top();
+
+            v[i]=s.top();
             s.push(i);
         }
-        return ans;
+
+        return v;
     }
     
-    vector<int> prevSmallerElement(int* arr, int n) {
+    vector<int> nextSmall(vector<int> heights,int n){
         stack<int> s;
         s.push(-1);
-        vector<int> ans(n);
 
-        for(int i=0; i<n; i++) {
-            int curr = arr[i];
-            while(s.top() != -1 && arr[s.top()] >= curr)
-            {
+        vector<int> v(n);
+        for(int i=n-1;i>=0;i--){
+            while(s.top()!=-1 && heights[i]<=heights[s.top()])
                 s.pop();
-            }
-            //ans is stack ka top
-            ans[i] = s.top();
+
+            v[i]=s.top();
             s.push(i);
         }
-        return ans; 
-    }    
+
+        return v;
+    }
     
-  
-  
-  int largestRectangleArea(int* heights, int n) {
-        //int n= heights.size();
-        
-        vector<int> next(n);
-        next = nextSmallerElement(heights, n);
-            
-        vector<int> prev(n);
-        prev = prevSmallerElement(heights, n);
-        
-        int area = INT_MIN;
-        for(int i=0; i<n; i++) {
-            int l = heights[i];
-            
-            if(next[i] == -1) {
-                next[i] = n;
-            }
-             int b = next[i] - prev[i] - 1;
-            int newArea = l*b;
-            area = max(area, newArea);
+    int largestArea(vector<int> heights){
+        int n=heights.size();
+
+        vector<int> nextSmaller;
+        nextSmaller=nextSmall(heights,n);
+
+        vector<int> prevSmaller;
+        prevSmaller=prevSmall(heights,n);
+
+        int area=0;
+        for(int i=0;i<n;i++){
+            int l=heights[i];
+
+            if(nextSmaller[i]==-1)
+                nextSmaller[i]=n;
+
+            int b=nextSmaller[i]-prevSmaller[i]-1;
+            int narea=l*b;
+            area=max(area,narea);
         }
+
         return area;
     }
   public:
-    int maxArea(int M[MAX][MAX], int n, int m) {
-        
-        //compute area for first row
-        int area = largestRectangleArea(M[0], m);
-        
-        for(int i = 1; i<n; i++) {
-            for(int j = 0; j<m; j++) {
-                
-                //row udpate: by adding previous row's value
-                if(M[i][j] != 0)
-                    M[i][j] = M[i][j] + M[i-1][j];
-                else
-                    M[i][j] = 0;
+    int maxArea(vector<vector<int>> &mat) {
+        int area=largestArea(mat[0]);
+
+        for(int i=1;i<mat.size();i++){
+            for(int j=0;j<mat[i].size();j++){
+                if(mat[i][j]!=0)
+                    mat[i][j]+=mat[i-1][j];
             }
-            
-            //entire row is updated now
-            area = max(area, largestRectangleArea(M[i],m));
-            
+
+            int narea = largestArea(mat[i]);
+            area = max(area,narea);
         }
-        return area;
+        
+        return area;    
     }
 };
-
-
-// { Driver Code Starts.
-int main() {
-    int T;
-    cin >> T;
-
-    int M[MAX][MAX];
-
-    while (T--) {
-        int n, m;
-        cin >> n >> m;
-
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < m; j++) {
-                cin >> M[i][j];
-            }
-        }
-        Solution obj;
-        cout << obj.maxArea(M, n, m) << endl;
-    }
-}
-  // } Driver Code Ends

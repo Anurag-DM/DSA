@@ -1,100 +1,47 @@
-//Initial template for C++
+// https://www.geeksforgeeks.org/problems/the-celebrity-problem/1
 
-#include<bits/stdc++.h>
-using namespace std;
-
- // } Driver Code Ends
-//User function template for C++
-
-class Solution 
-{
-    private:
-    bool knows(vector<vector<int> >& M, int a, int b, int n) {
-        if(M[a][b] == 1)
-            return true;
-        else
-            return false;
-    }
-    public:
-    //Function to find if there is a celebrity in the party or not.
-    int celebrity(vector<vector<int> >& M, int n) 
-    {
+class Solution {
+  public:
+    int celebrity(vector<vector<int>>& mat) {
         stack<int> s;
-        //step1: push all element in stack
-        for(int i=0; i<n; i++) {
+        int n=mat.size();
+        
+        for(int i=0;i<n;i++)
             s.push(i);
-        }   
-        
-        //step2: get 2 elements and copare them
-        
-        while(s.size() > 1) {
             
-            int a = s.top();
+        while(s.size()>1){
+            int a=s.top();
             s.pop();
             
-            int b = s.top();
+            int b=s.top();
             s.pop();
             
-            if(knows(M,a,b,n)){
+            if(mat[a][b]==1)
                 s.push(b);
-            }
             else
-            {
                 s.push(a);
-            }
         }
-        int ans = s.top();
-        //step3: single element in stack is potential celeb
-        //so verify it
         
-        int zeroCount = 0;
+        int cand=s.top();
         
-        for(int i=0; i<n; i++) {
-            if(M[ans][i] == 0)
+        int zeroCount=0;
+        for(int i=0;i<n;i++){
+            if(mat[cand][i]==0)
                 zeroCount++;
         }
         
-        //all zeroes
-        if(zeroCount != n)
+        if(zeroCount!=n-1)
             return -1;
-        
-        //column check
-        int oneCount = 0;
-        
-        for(int i=0; i<n; i++) {
-            if(M[i][ans] == 1)
+            
+        int oneCount=0;
+        for(int i=0;i<n;i++){
+            if(mat[i][cand]==1)
                 oneCount++;
         }
         
-        if(oneCount != n-1)
+        if(oneCount!=n)
             return -1;
         
-        return ans;
-        
+        return cand;
     }
 };
-
-// { Driver Code Starts.
-
-int main()
-{
-    int t;
-    cin>>t;
-    while(t--)
-    {
-        int n;
-        cin>>n;
-        vector<vector<int> > M( n , vector<int> (n, 0));
-        for(int i=0;i<n;i++)
-        {
-            for(int j=0;j<n;j++)
-            {
-                cin>>M[i][j];
-            }
-        }
-        Solution ob;
-        cout<<ob.celebrity(M,n)<<endl;
-
-    }
-}
-  // } Driver Code Ends
