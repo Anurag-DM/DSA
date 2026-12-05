@@ -1,6 +1,7 @@
 // 3884. First Matching Character From Both Ends
 // Time : O(n)
 // Space : O(1)
+
 class Solution {
 public:
     int firstMatchingIndex(string s) {
