@@ -1,6 +1,8 @@
 // 1992. Find All Groups of Farmland
 // Time : O(m * n)
 // Space : O(m + n)
+
+
 class Solution {
     void solve(vector<vector<int>>& land, int r1, int c1, int i, int j, int m, int n, vector<vector<int>> &ans){
         if(land[i][j] == 0)
