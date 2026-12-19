@@ -46,10 +46,6 @@ public:
             ans++;
         }
 
-        for(int i : nums){
-            cout<<i<<endl;
-        }
-
         return ans;
     }
 };
