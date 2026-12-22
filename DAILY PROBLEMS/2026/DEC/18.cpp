@@ -1,7 +1,6 @@
 // 3507. Minimum Pair Removal to Sort Array I
 // Time : O(n^2)
 // Space: O(1)
-
 class Solution {
 public:
     int minimumPairRemoval(vector<int>& nums) {
